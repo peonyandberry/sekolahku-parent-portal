@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All demo content lives in `src/data/demo.ts` and pages read from it; keeps fictional data in one place so it can later be swapped for a real backend.
+- Pages render inside `src/components/layout/AppShell.tsx` (desktop sidebar + phone bottom bar), mounted once in `__root.tsx`; nav items come from `src/components/layout/nav.ts` so both menus stay in sync.
+- The demo uses a fixed reference date (`DEMO_TODAY`) instead of the real clock; keeps "today" content stable and avoids SSR hydration mismatches.
+- Parent acknowledgements are stored in browser localStorage via `src/lib/acknowledgements.ts`; v1 is frontend-only with no database.

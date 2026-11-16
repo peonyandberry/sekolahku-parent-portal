@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DokumenRouteImport } from './routes/dokumen'
+import { Route as JadualRouteImport } from './routes/jadual'
+import { Route as KalendarRouteImport } from './routes/kalendar'
+import { Route as KeputusanRouteImport } from './routes/keputusan'
+import { Route as MaklumatRouteImport } from './routes/maklumat'
+import { Route as PengumumanRouteImport } from './routes/pengumuman'
+import { Route as ProgramRouteImport } from './routes/program'
+import { Route as SoalanLazimRouteImport } from './routes/soalan-lazim'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DokumenRoute = DokumenRouteImport.update({
+  id: '/dokumen',
+  path: '/dokumen',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JadualRoute = JadualRouteImport.update({
+  id: '/jadual',
+  path: '/jadual',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KalendarRoute = KalendarRouteImport.update({
+  id: '/kalendar',
+  path: '/kalendar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KeputusanRoute = KeputusanRouteImport.update({
+  id: '/keputusan',
+  path: '/keputusan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MaklumatRoute = MaklumatRouteImport.update({
+  id: '/maklumat',
+  path: '/maklumat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PengumumanRoute = PengumumanRouteImport.update({
+  id: '/pengumuman',
+  path: '/pengumuman',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgramRoute = ProgramRouteImport.update({
+  id: '/program',
+  path: '/program',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SoalanLazimRoute = SoalanLazimRouteImport.update({
+  id: '/soalan-lazim',
+  path: '/soalan-lazim',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dokumen': typeof DokumenRoute
+  '/jadual': typeof JadualRoute
+  '/kalendar': typeof KalendarRoute
+  '/keputusan': typeof KeputusanRoute
+  '/maklumat': typeof MaklumatRoute
+  '/pengumuman': typeof PengumumanRoute
+  '/program': typeof ProgramRoute
+  '/soalan-lazim': typeof SoalanLazimRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dokumen': typeof DokumenRoute
+  '/jadual': typeof JadualRoute
+  '/kalendar': typeof KalendarRoute
+  '/keputusan': typeof KeputusanRoute
+  '/maklumat': typeof MaklumatRoute
+  '/pengumuman': typeof PengumumanRoute
+  '/program': typeof ProgramRoute
+  '/soalan-lazim': typeof SoalanLazimRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dokumen': typeof DokumenRoute
+  '/jadual': typeof JadualRoute
+  '/kalendar': typeof KalendarRoute
+  '/keputusan': typeof KeputusanRoute
+  '/maklumat': typeof MaklumatRoute
+  '/pengumuman': typeof PengumumanRoute
+  '/program': typeof ProgramRoute
+  '/soalan-lazim': typeof SoalanLazimRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/dokumen'
+    | '/jadual'
+    | '/kalendar'
+    | '/keputusan'
+    | '/maklumat'
+    | '/pengumuman'
+    | '/program'
+    | '/soalan-lazim'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/dokumen'
+    | '/jadual'
+    | '/kalendar'
+    | '/keputusan'
+    | '/maklumat'
+    | '/pengumuman'
+    | '/program'
+    | '/soalan-lazim'
+  id:
+    | '__root__'
+    | '/'
+    | '/dokumen'
+    | '/jadual'
+    | '/kalendar'
+    | '/keputusan'
+    | '/maklumat'
+    | '/pengumuman'
+    | '/program'
+    | '/soalan-lazim'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DokumenRoute: typeof DokumenRoute
+  JadualRoute: typeof JadualRoute
+  KalendarRoute: typeof KalendarRoute
+  KeputusanRoute: typeof KeputusanRoute
+  MaklumatRoute: typeof MaklumatRoute
+  PengumumanRoute: typeof PengumumanRoute
+  ProgramRoute: typeof ProgramRoute
+  SoalanLazimRoute: typeof SoalanLazimRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dokumen': {
+      id: '/dokumen'
+      path: '/dokumen'
+      fullPath: '/dokumen'
+      preLoaderRoute: typeof DokumenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jadual': {
+      id: '/jadual'
+      path: '/jadual'
+      fullPath: '/jadual'
+      preLoaderRoute: typeof JadualRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kalendar': {
+      id: '/kalendar'
+      path: '/kalendar'
+      fullPath: '/kalendar'
+      preLoaderRoute: typeof KalendarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/keputusan': {
+      id: '/keputusan'
+      path: '/keputusan'
+      fullPath: '/keputusan'
+      preLoaderRoute: typeof KeputusanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/maklumat': {
+      id: '/maklumat'
+      path: '/maklumat'
+      fullPath: '/maklumat'
+      preLoaderRoute: typeof MaklumatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pengumuman': {
+      id: '/pengumuman'
+      path: '/pengumuman'
+      fullPath: '/pengumuman'
+      preLoaderRoute: typeof PengumumanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/program': {
+      id: '/program'
+      path: '/program'
+      fullPath: '/program'
+      preLoaderRoute: typeof ProgramRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/soalan-lazim': {
+      id: '/soalan-lazim'
+      path: '/soalan-lazim'
+      fullPath: '/soalan-lazim'
+      preLoaderRoute: typeof SoalanLazimRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DokumenRoute: DokumenRoute,
+  JadualRoute: JadualRoute,
+  KalendarRoute: KalendarRoute,
+  KeputusanRoute: KeputusanRoute,
+  MaklumatRoute: MaklumatRoute,
+  PengumumanRoute: PengumumanRoute,
+  ProgramRoute: ProgramRoute,
+  SoalanLazimRoute: SoalanLazimRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
