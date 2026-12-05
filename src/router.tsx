@@ -14,7 +14,7 @@ export const getRouter = () => {
   const router = createRouter({
     routeTree,
     context: { queryClient },
-    history: isGitHubPages ? createHashHistory() : undefined,
+    history: isGitHubPages && !import.meta.env.SSR ? createHashHistory() : undefined,
     scrollRestoration: true,
     // Lets Query own freshness; set caching defaults on the QueryClient, not the router.
     defaultPreloadStaleTime: 0,
