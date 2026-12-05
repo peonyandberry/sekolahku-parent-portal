@@ -4,19 +4,16 @@
 //     nitro (build-only using cloudflare as a default target), VITE_* env injection, @ path alias,
 //     React/TanStack dedupe, error logger plugins, and sandbox detection (port/host/strictPort).
 // Never set ssr.external or resolve.external: the Worker has no runtime module resolution, so
-// the build fails. Never add compression (compressPublicAssets, vite-plugin-compression):
-// hosting already compresses at the edge.
-// You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
+// the build fails. Never add compression (compressPublicAssets, vite-plugin-compression).
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+const isGitHubPagesBuild = process.env.GITHUB_ACTIONS === "true";
+
 export default defineConfig({
-  tanstackStart: {
-    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
-    server: { entry: "server" },
-  },
+  // GitHub Pages serves this repository from a subdirectory, not the domain root.
+  // Keep the regular root path for Lovable and local development.
   vite: {
-    // Pre-bundle client deps up front so a mid-session re-optimisation can't load two React copies.
+    base: isGitHubPagesBuild ? "/sekolahku-parent-portal/" : "/",
     optimizeDeps: {
       include: [
         "@radix-ui/react-accordion",
@@ -31,6 +28,20 @@ export default defineConfig({
         "sonner",
         "tailwind-merge",
       ],
+    },
+  },
+
+  // GitHub Pages is static hosting, so generate a browser application shell
+  // instead of deploying the Nitro server. Lovable keeps its normal server build.
+  nitro: isGitHubPagesBuild ? false : undefined,
+
+  tanstackStart: {
+    server: { entry: "server" },
+    spa: {
+      enabled: isGitHubPagesBuild,
+      prerender: {
+        outputPath: "/index.html",
+      },
     },
   },
 });
